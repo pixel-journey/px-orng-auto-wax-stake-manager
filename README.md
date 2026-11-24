@@ -1,6 +1,8 @@
 # Auto-stake WAX for free ORNG credits
 
-Educational planner: free shortfall → unsent stake to orng.wax → applyStakeCredit. Pure TypeScript.
+Educational planner: a free-credit shortfall becomes an **unsent** stake toward `orng.wax`, then `applyStakeCredit`. Pure TypeScript. `npm test` does not stake and does not broadcast.
+
+`orng.wax` is a WAX randomness contract. This planner does not stake on EOS, Telos, or XPR. Official service: [wax-orng](https://github.com/worldwide-asset-exchange/wax-orng).
 
 | Doc | Role |
 | --- | --- |
