@@ -116,3 +116,23 @@ export function ensureCredits(
   if (!plan.ok) return { plan, state };
   return { plan, state: stagePending(state, plan.needStake) };
 }
+
+/**
+ * Stake still missing after pendingStake.
+ * planAutoStake does not subtract pending, so calling it twice double-counts.
+ * This helper is the amount a second unsigned stake should use. It does not send.
+ */
+export function additionalStake(
+  state: StakeState,
+  need = 1,
+): { ok: false; reason: StakePlan extends { ok: false; reason: infer R } ? R : string } | {
+  ok: true;
+  additional: bigint;
+  alreadyPending: bigint;
+} {
+  const plan = planAutoStake(state, { need });
+  if (!plan.ok) return plan;
+  const alreadyPending = state.pendingStake;
+  const additional = plan.needStake > alreadyPending ? plan.needStake - alreadyPending : 0n;
+  return { ok: true, additional, alreadyPending };
+}
